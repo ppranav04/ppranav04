@@ -4,8 +4,7 @@
 
 I build robot software end to end, from servo bus drivers and `ros2_control` to MoveIt, Nav2 and learned policies, and I measure whether it works.
 
-- **Building:** a closed-form 5-DOF IK solver as a MoveIt 2 plugin for the SO-101 arm, benchmarked against KDL
-- **Next:** imitation learning (ACT, Diffusion Policy) on SO-101 demonstrations
+- **Building:** BT-101, taking the SO-101 from teleop to imitation learning (ACT, then Diffusion Policy), toward a voice-responsive assistant arm that moves expressively while it talks
 - **Interested in:** imitation learning, RL deployment, sim-to-real, manipulation
 
 ---
@@ -15,50 +14,50 @@ I build robot software end to end, from servo bus drivers and `ros2_control` to 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/ppranav04/g1-sim2sim"><img src="https://raw.githubusercontent.com/ppranav04/g1-sim2sim/HEAD/docs/rollout/g1_menagerie_walk_turn.gif" alt="Unitree G1 walking in MuJoCo" width="100%"></a>
+<a href="https://github.com/ppranav04/BT-101"><img src="https://raw.githubusercontent.com/ppranav04/BT-101/HEAD/docs/media/leader-follower/leader-follower.gif" alt="SO-101 leader-follower teleoperation" width="100%"></a>
 
-**[G1 Sim2Sim: RL Humanoid Policy Deployment](https://github.com/ppranav04/g1-sim2sim)**\
-Takes a PPO walking policy for the Unitree G1 out of its training framework and runs it in plain **MuJoCo + ONNX Runtime** from two files: a policy and a spec.
-- ONNX vs. original policy: max difference **1.3e-6**
-- Inference: **p50 0.03 ms** on CPU (20 ms control step)
-- Same tracking on the training and Menagerie models (within 0.003 m/s); stays up with 20 ms action delay and 1.0 m/s pushes
+**[BT-101](https://github.com/ppranav04/BT-101)** · *active*\
+`Python · LeRobot · PyTorch · STS3215`
 
-`MuJoCo · ONNX Runtime · PPO · Python`
+SO-101 teleop to imitation learning. Joystick and leader-follower teleop were checked with LeRobot, then rebuilt from the raw servo protocol.
+- Teleop loop rates of **145–500 Hz** on a 1 Mbps bus
+- Loop is bus-bound: ~99.5% of each cycle is serial round trips
+- Next: record demonstrations and train **ACT**, then **Diffusion Policy**
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/ppranav04/so101_manipulation_stack"><img src="https://raw.githubusercontent.com/ppranav04/so101_manipulation_stack/HEAD/docs/images/so101_rviz_view.png" alt="SO-101 arm in RViz" width="100%"></a>
+<a href="https://github.com/ppranav04/g1-sim2sim"><img src="assets/g1_walk.gif" alt="Unitree G1 walking in MuJoCo" width="100%"></a>
 
-**[SO-101 Manipulation Stack](https://github.com/ppranav04/so101_manipulation_stack)**\
-A ROS 2 stack for the SO-101 arm, aimed at see-pick-place. The same controllers run on mock hardware, Gazebo and the real arm.
-- C++ `ros2_control` driver for the STS3215 bus: **100 Hz**, p99 period 10.26 ms, 0 of 11,996 cycles over 15 ms
-- MoveIt 2 plan and execute: **10/10** on mock, Gazebo and the real arm
-- Next: closed-form IK vs. KDL, hand-eye calibration, RGB pick-and-place
+**[G1 Sim2Sim](https://github.com/ppranav04/g1-sim2sim)**\
+`MuJoCo · ONNX Runtime · PPO · Python`
 
-`ROS 2 Jazzy · C++ · ros2_control · MoveIt 2 · Gazebo · CI`
+Deploys a PPO walking policy for the Unitree G1 in plain **MuJoCo + ONNX Runtime**, from just a policy file and a spec.
+- ONNX vs. original policy: max difference **1.3e-6**
+- Inference: **p50 0.03 ms** on CPU (20 ms control step)
+- Same tracking on two G1 models (within 0.003 m/s); survives 20 ms delay and 1.0 m/s pushes
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/ppranav04/BT-101"><img src="https://raw.githubusercontent.com/ppranav04/BT-101/HEAD/docs/media/leader-follower/leader-follower.gif" alt="SO-101 leader-follower teleoperation" width="100%"></a>
+<a href="https://github.com/ppranav04/so101_manipulation_stack"><img src="assets/so101_rviz.png" alt="SO-101 arm in RViz" width="100%"></a>
 
-**[BT-101: SO-101 Teleop → Imitation Learning](https://github.com/ppranav04/BT-101)**\
-Joystick and leader-follower teleop, first checked with LeRobot and then rebuilt from scratch on the raw servo serial protocol.
-- Loop rates of **145–500 Hz** on a 1 Mbps bus
-- Profiled the loop: it is bus-bound, with about 99.5% of each cycle spent on serial round trips
-- Next: record demonstrations and train **ACT** and **Diffusion Policy**
+**[SO-101 Manipulation Stack](https://github.com/ppranav04/so101_manipulation_stack)** · *on hiatus*\
+`ROS 2 · C++ · ros2_control · MoveIt 2 · Gazebo`
 
-`Python · LeRobot · Feetech STS3215 · PyTorch`
+A ROS 2 stack for see-pick-place. The same controllers run on mock hardware, Gazebo and the real arm.
+- C++ STS3215 bus driver: **100 Hz**, p99 period 10.26 ms
+- MoveIt 2 plan and execute: **10/10** on mock, Gazebo and the real arm
+- Paused after M3. To do: closed-form IK, hand-eye calibration, pick-and-place
 </td>
 <td width="50%" valign="top">
 <a href="https://youtu.be/DCC3VNYN0Us"><img src="https://raw.githubusercontent.com/ppranav04/turtlebot3_factory_nav/HEAD/media/demo_thumbnail.jpg" alt="TurtleBot3 factory navigation demo" width="100%"></a>
 
-**[TurtleBot3 Factory Navigation](https://github.com/ppranav04/turtlebot3_factory_nav)**\
-A TurtleBot3 running Nav2 serves 4 CNC stations in a simulated factory. A first-come-first-served dispatcher sends it to each pickup while it avoids a moving pallet cart.
-- Traced a **97° odometry heading loss** to wheel slip by comparing against Gazebo ground truth; after the fix, odometry stays **within 6 cm** over a full run
-- Removed ghost obstacles in the costmap left by out-of-range lidar beams
-- [Demo video](https://youtu.be/DCC3VNYN0Us)
+**[TurtleBot3 Factory Nav](https://github.com/ppranav04/turtlebot3_factory_nav)**\
+`ROS 2 · Nav2 · slam_toolbox · Gazebo · Docker`
 
-`ROS 2 Jazzy · Nav2 · slam_toolbox · Gazebo Harmonic · Docker · CI`
+A Nav2 robot serves 4 CNC stations through a first-come-first-served dispatcher while it avoids a moving cart. [Demo video](https://youtu.be/DCC3VNYN0Us)
+- Traced a **97° heading loss** to wheel slip; odometry now within **6 cm**
+- Fixed costmap ghost obstacles left by out-of-range lidar beams
+- Docker setup and GitHub Actions CI
 </td>
 </tr>
 </table>
