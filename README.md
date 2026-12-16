@@ -1,7 +1,6 @@
 # P Pranav
 
-**Robotics Software Engineer** · robot learning · manipulation · ROS 2\
-📍 Chennai, India · 🌐 [ppranav04.github.io](https://ppranav04.github.io/)
+**Robotics Software Engineer** · robot learning · manipulation · ROS 2
 
 I build robot software end to end, from servo bus drivers and `ros2_control` to MoveIt, Nav2 and learned policies, and I measure whether it works.
 
