@@ -4,7 +4,7 @@
 
 I build robot software end to end, from servo bus drivers and `ros2_control` to MoveIt, Nav2 and learned policies, and I measure whether it works.
 
-- **Building:** BT-101, taking the SO-101 from teleop to imitation learning (ACT, then Diffusion Policy), toward a voice-responsive assistant arm that moves expressively while it talks
+- **Building:** BT-101, a physical AI assistant inspired by DUM-E: a voice-responsive assistant arm that moves expressively while it talks
 - **Interested in:** imitation learning, RL deployment, sim-to-real, manipulation
 
 ---
@@ -13,17 +13,6 @@ I build robot software end to end, from servo bus drivers and `ros2_control` to 
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="https://github.com/ppranav04/BT-101"><img src="https://raw.githubusercontent.com/ppranav04/BT-101/HEAD/docs/media/leader-follower/leader-follower.gif" alt="SO-101 leader-follower teleoperation" width="100%"></a>
-
-**[BT-101](https://github.com/ppranav04/BT-101)** · *active*\
-`Python · LeRobot · PyTorch · STS3215`
-
-SO-101 teleop to imitation learning. Joystick and leader-follower teleop were checked with LeRobot, then rebuilt from the raw servo protocol.
-- Teleop loop rates of **145–500 Hz** on a 1 Mbps bus
-- Loop is bus-bound: ~99.5% of each cycle is serial round trips
-- Next: record demonstrations and train **ACT**, then **Diffusion Policy**
-</td>
 <td width="50%" valign="top">
 <a href="https://github.com/ppranav04/g1-sim2sim"><img src="assets/g1_walk.gif" alt="Unitree G1 walking in MuJoCo" width="100%"></a>
 
@@ -35,19 +24,6 @@ Deploys a PPO walking policy for the Unitree G1 in plain **MuJoCo + ONNX Runtime
 - Inference: **p50 0.03 ms** on CPU (20 ms control step)
 - Same tracking on two G1 models (within 0.003 m/s); survives 20 ms delay and 1.0 m/s pushes
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/ppranav04/so101_manipulation_stack"><img src="assets/so101_rviz.png" alt="SO-101 arm in RViz" width="100%"></a>
-
-**[SO-101 Manipulation Stack](https://github.com/ppranav04/so101_manipulation_stack)** · *on hiatus*\
-`ROS 2 · C++ · ros2_control · MoveIt 2 · Gazebo`
-
-A ROS 2 stack for see-pick-place. The same controllers run on mock hardware, Gazebo and the real arm.
-- C++ STS3215 bus driver: **100 Hz**, p99 period 10.26 ms
-- MoveIt 2 plan and execute: **10/10** on mock, Gazebo and the real arm
-- Paused after M3. To do: closed-form IK, hand-eye calibration, pick-and-place
-</td>
 <td width="50%" valign="top">
 <a href="https://youtu.be/DCC3VNYN0Us"><img src="https://raw.githubusercontent.com/ppranav04/turtlebot3_factory_nav/HEAD/media/demo_thumbnail.jpg" alt="TurtleBot3 factory navigation demo" width="100%"></a>
 
@@ -58,6 +34,30 @@ A Nav2 robot serves 4 CNC stations through a first-come-first-served dispatcher 
 - Traced a **97° heading loss** to wheel slip; odometry now within **6 cm**
 - Fixed costmap ghost obstacles left by out-of-range lidar beams
 - Docker setup and GitHub Actions CI
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/ppranav04/so101-teleop"><img src="https://raw.githubusercontent.com/ppranav04/so101-teleop/HEAD/docs/media/leader-follower/leader-follower.gif" alt="SO-101 leader-follower teleoperation" width="100%"></a>
+
+**[SO-101 Teleop](https://github.com/ppranav04/so101-teleop)**\
+`Python · STS3215 · pygame · LeRobot`
+
+From-scratch Xbox joystick and leader-follower teleop for the SO-101, built directly on the servo SDK and validated on hardware.
+- Loop rates: **276–500 Hz** joystick, **145 Hz** leader-follower on a 1 Mbps bus
+- Loop is bus-bound: ~99.5% of each cycle is serial round trips
+- Side experiment: trained **ACT** on 15 demos with LeRobot; it learned the sequence but missed the grasp
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/ppranav04/so101_manipulation_stack"><img src="assets/so101_rviz.png" alt="SO-101 arm in RViz" width="100%"></a>
+
+**[SO-101 Manipulation Stack](https://github.com/ppranav04/so101_manipulation_stack)** · *on hiatus*\
+`ROS 2 · C++ · ros2_control · MoveIt 2 · Gazebo`
+
+A ROS 2 stack for see-pick-place. The same controllers run on mock hardware, Gazebo and the real arm.
+- C++ STS3215 bus driver: **100 Hz**, p99 period 10.26 ms
+- MoveIt 2 plan and execute: **10/10** on mock, Gazebo and the real arm
+- Paused after M3. To do: closed-form IK, hand-eye calibration, pick-and-place
 </td>
 </tr>
 </table>
